@@ -1,0 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+body{
+  font-family: "Inter", sans-serif;
+}
+
+h2 {
+    color: steelblue;
+}
+
+p {
+    color: steelblue;
+}
+
+.geschwindigkeit {
+    margin-left: 40px;
+    margin-top: 60px;
+}
+
+.steuerung {
+    display: flex;
+    flex-direction: column;
+    margin-left: 40px;
+    margin-top: 10px;
+}
+
+.upper, .side {
+    display: flex;
+    justify-content: center; 
+    margin: 5px 0; 
+}
+
+.side {
+    gap: 50px; 
+}
+
+.upper {
+    gap :50px;
+}
+
+img {
+    width: 80px;
+    cursor: pointer;
+}
+
+.speedButton {
+    border: 1px solid black;
+    background-color: whitesmoke;
+    cursor: pointer;
+}
+
+.top-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #333;
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 1000;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  }
+
+  .toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 25px;
+    margin-right: 40px;
+  }
+
+  .toggle-labels {
+    display: flex;
+    align-items: center;
+    margin-left: 10px; /* Abstand zwischen der Leiste und den Labels */
+  }
+
+  .toggle-switch input {
+    display: none;  /* Versteckt das Checkbox-Element */
+  }
+
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: 0.4s;
+    border-radius: 25px;
+  }
+
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 4px;
+    bottom: 2.5px;
+    background-color: white;
+    transition: 0.4s;
+    border-radius: 50%;
+  }
+
+  input:checked + .slider {
+    background-color: steelblue;
+  }
+
+  input:checked + .slider:before {
+    transform: translateX(24px);
+  }

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+    <link rel="stylesheet" href='static/styles/index.css'>
+    <script type="text/javascript" src='static/main.js'></script>
+ </head>
+ <body onkeydown="keyPressHandler(event)" onkeyup="keyLeaveHandler(event)">
+    <div class="top-bar">
+        <div>Siemens Einsatz Kommando - SEK</div>
+        <div class="toggle-labels">
+            <span>Manuell&nbsp;&nbsp;</span>
+            <label class="toggle-switch" id="toggleInput" >
+                <input type="checkbox" oninput="switchToggleHandler(event)">
+                    <span class="slider">
+                </input>       
+            </label>          
+        </div>
+    </div>
+
+    <div class="geschwindigkeit">
+        <h2>Geschwindigkeit eingeben</h2>
+        <form id="speedForm">
+            <label for="speed">Geschwindigkeit:</label>
+            <input type="number" id="speed" placeholder="" onload="() => getCurrentSpeed()">
+            <button type="submit" class="speedButton" onsubmit="() => setSpeed()">Absenden</button>
+        </form>
+    </div>
+    
+    <div class="steuerung">
+        <h2>Steuerung</h2>
+        <div class="upper">
+            <p onmousedown="rotateLeftHandler(event)" onmouseup="rotateStopHandler(event)">
+                <img id="arrRotLeft" src="{{ url_for('static', filename='images/arrowRotateLeft.svg') }}">
+            </p>
+            <p onmousedown="moveForwardHandler(event)" onmouseup="moveStopHandler(event)">
+                <img id="arrUp" src="{{ url_for('static', filename='images/arrowUp.svg') }}">
+            </p>
+            <p onmousedown="rotateRightHandler(event)" onmouseup="rotateStopHandler(event)">
+                <img id="arrRotRight" src="{{ url_for('static', filename='images/arrowRotateRight.svg') }}">
+            </p>
+        </div>
+        <div class="side">
+            <p onmousedown="moveLeftHandler(event)" onmouseup="moveStopHandler(event)">
+                <img id="arrLeft" src="{{ url_for('static', filename='images/arrowLeft.svg') }}">
+            </p>
+            <p onmousedown="moveRightHandler(event)" onmouseup="moveStopHandler(event)">
+                <img id="arrRight" src="{{ url_for('static', filename='images/arrowRight.svg') }}">
+            </p>
+        </div>
+    </div>
+ </body>
+</html>
