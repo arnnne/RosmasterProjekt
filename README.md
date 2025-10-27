@@ -1,9 +1,3 @@
-# Siemens Einsatz-Kommando (SEK)
->
-> Gegründet am 28.10.2024
->
-> sechs hochqualizierte Informatiker:innen
-
 ## src
 
 Zentraler Ordner für den Source-Code des Projekts.
